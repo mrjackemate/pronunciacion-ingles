@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Portal de Pronunciación e Interacción — Teacher Jose Luis Sanchez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Clean White Cards on Cool High-Contrast Ground */
+      --background: #f3f6fc;
+      --surface-container-low: #ffffff;
+      --surface-container: #ebf1fb;
+      --surface-container-high: #dde7f7;
+
+      /* Ink */
+      --on-surface: #0f172a;
+      --on-surface-variant: #334155;
+
+      /* Rules */
+      --outline: #94a3b8;
+      --outline-variant: #cbd5e1;
+
+      /* Accents — Cobalt Blue, Bright Sun Yellow, Emerald Green */
+      --primary: #1d4ed8;                  /* Cobalt Blue: >= 6.7:1 with white */
+      --primary-hover: #1e40af;
+      --on-primary: #ffffff;
+      --primary-container: #ffd60a;        /* Bright Sun Yellow: >= 14:1 with deep slate */
+      --primary-container-hover: #f5c400;
+      --on-primary-container: #0f172a;
+      --secondary: #047857;                /* Emerald Green: >= 5.4:1 with white */
+      --secondary-hover: #065f46;
+      --on-secondary: #ffffff;
+      --secondary-container: #d1fae5;      /* Soft Emerald fill for mastered cards */
+      --on-secondary-container: #065f46;
+      --tertiary: #2563eb;                 /* Accent cobalt for bars/highlights */
+      --error: #b91c1c;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+
+      /* Semantic */
+      --positive: #047857;
+      --warning: #b45309;
+      --focus: #1d4ed8;
+
+      /* Data series */
+      --data-1: #1d4ed8;
+      --data-2: #047857;
+      --data-3: #d97706;
+      --data-4: #2563eb;
+      --data-context: #cbd5e1;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+      /* Shape */
+      --rounded: 1.125rem;
+      --rounded-lg: 1.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects (Sticker tinted shadows & bounce) */
+      --shadow-cobalt: 0 4px 16px rgb(29 78 216 / 0.14);
+      --shadow-cobalt-deep: 0 10px 26px rgb(29 78 216 / 0.24);
+      --shadow-emerald: 0 4px 16px rgb(4 120 87 / 0.14);
+      --shadow-sun: 0 4px 14px rgb(202 138 4 / 0.22);
+      --shadow-sun-deep: 0 8px 20px rgb(202 138 4 / 0.32);
+      --pop-scale: scale(1.02);
+      --lift: translateY(-2px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-md);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-cobalt-deep);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .teacher-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-sun);
+    }
+
+    .school-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--on-primary);
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--primary-container);
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--surface-container);
+      max-width: 62ch;
+    }
+
+    .hero-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-hover);
+      color: var(--on-primary);
+      border: 1px solid var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    /* Progress & Controls Panel */
+    .dashboard-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-cobalt);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .progress-stats {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .progress-figure {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.75rem;
+      line-height: 1;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-label {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+
+    .progress-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Audio Status Banner */
+    .audio-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 52px;
+    }
+
+    .audio-status-text {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    .status-dot.speaking {
+      background: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-container);
+    }
+
+    /* Search & Filter Controls */
+    .controls-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 500;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .pill-btn:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-cobalt);
+    }
+
+    .btn-utility {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-utility:hover {
+      background: var(--surface-container);
+      transform: var(--pop-scale);
+    }
+
+    .btn-utility.btn-stop {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .btn-utility.armed {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    /* Thematic Block Sections */
+    .block-section {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .block-section.is-hidden {
+      display: none;
+    }
+
+    .block-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-cobalt);
+      border-left: 8px solid var(--primary);
+    }
+
+    .block-section[data-block="2"] .block-header {
+      border-left-color: var(--primary-container);
+      box-shadow: var(--shadow-sun);
+    }
+
+    .block-section[data-block="3"] .block-header {
+      border-left-color: var(--secondary);
+      box-shadow: var(--shadow-emerald);
+    }
+
+    .block-kicker {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .block-section[data-block="2"] .block-kicker {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .block-section[data-block="3"] .block-kicker {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .block-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+    }
+
+    .block-desc {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .block-count-badge {
+      font-weight: 800;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .subsection-heading {
+      margin: var(--space-sm) 0 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    /* Vocabulary Card */
+    .vocab-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-cobalt);
+      display: grid;
+      gap: var(--space-md);
+      height: 100%;
+      align-content: space-between;
+      border: 2px solid transparent;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .vocab-card:nth-child(3n+2) {
+      box-shadow: var(--shadow-emerald);
+    }
+
+    .vocab-card:nth-child(3n+3) {
+      box-shadow: var(--shadow-sun);
+    }
+
+    .vocab-card.is-mastered {
+      border-color: var(--secondary);
+      background: var(--surface-container-low);
+    }
+
+    .vocab-card.is-playing {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-cobalt-deep);
+      transform: var(--lift);
+    }
+
+    .vocab-card.is-hidden {
+      display: none;
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .card-category-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .mastery-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .mastery-btn:hover {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      transform: var(--pop-scale);
+    }
+
+    .mastery-btn[aria-pressed="true"] {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border-color: var(--secondary);
+    }
+
+    .card-content {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .english-phrase {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      overflow-wrap: break-word;
+    }
+
+    .phonetic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      max-width: 100%;
+      background: var(--surface-container);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      overflow-wrap: break-word;
+    }
+
+    .spanish-meaning {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .maya-tip {
+      margin: 0;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    /* Two Large Touch Audio Buttons */
+    .audio-btn-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    @container (max-width: 280px) {
+      .audio-btn-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .btn-audio {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-size: 0.9375rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-align: center;
+    }
+
+    .btn-audio:hover {
+      transform: var(--pop-scale);
+    }
+
+    .btn-audio:active {
+      transform: scale(0.96);
+    }
+
+    .btn-normal {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-cobalt);
+    }
+
+    .btn-normal:hover {
+      background: var(--primary-hover);
+      box-shadow: var(--shadow-cobalt-deep);
+    }
+
+    .btn-slow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-sun);
+    }
+
+    .btn-slow:hover {
+      background: var(--primary-container-hover);
+      box-shadow: var(--shadow-sun-deep);
+    }
+
+    .btn-audio.is-active {
+      outline: 3px solid var(--secondary);
+      outline-offset: 2px;
+    }
+
+    /* Special Featured Pronouns Card ("I", "You", "He", "She") */
+    .pronouns-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-cobalt);
+      border: 3px solid var(--primary);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .pronouns-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .pronouns-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .pronoun-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      border: 2px solid transparent;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .pronoun-tile.is-playing {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    .pronoun-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .pronoun-word {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--primary);
+    }
+
+    .pronoun-spanish {
+      font-weight: 800;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+
+    /* Listening Quiz Section */
+    .quiz-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-emerald);
+      border: 3px solid var(--secondary);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .quiz-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quiz-audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .quiz-audio-controls .btn-audio {
+      flex: 1 1 160px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-option-btn {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+      transition: transform var(--dur-short) var(--ease-bounce), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: var(--pop-scale);
+    }
+
+    .quiz-option-btn:disabled {
+      cursor: default;
+    }
+
+    .quiz-option-btn.is-correct {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--on-secondary-container);
+    }
+
+    .quiz-option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-option-sub {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .quiz-feedback {
+      min-height: 28px;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .quiz-feedback.positive { color: var(--secondary); }
+    .quiz-feedback.negative { color: var(--error); }
+
+    .btn-next-quiz {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--secondary);
+      color: var(--on-secondary);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-emerald);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+
+    .btn-next-quiz:hover {
+      transform: var(--pop-scale);
+      background: var(--secondary-hover);
+    }
+
+    /* Empty search state */
+    .empty-state {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      text-align: left;
+      box-shadow: var(--shadow-cobalt);
+      display: none;
+      gap: var(--space-sm);
+    }
+
+    .empty-state.is-visible {
+      display: grid;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-cobalt);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .site-footer strong {
+      color: var(--on-surface);
+    }
+
+    /* Mobile-First Responsive Rule */
+    @media (min-width: 720px) {
+      .controls-row {
+        grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+      }
+      .page-grid {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-header,
+      .dashboard-panel,
+      .vocab-card,
+      .pronouns-card,
+      .quiz-panel {
+        padding: var(--space-md);
+      }
+      .block-header {
+        padding: var(--space-md);
+      }
+      .btn-audio {
+        min-height: 48px;
+        padding: var(--space-sm);
+        font-size: 0.875rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Header & Title -->
+    <header class="hero-header">
+      <div class="hero-top-row">
+        <div class="teacher-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+          <span>Teacher Jose Luis Sanchez</span>
+        </div>
+        <span class="school-pill">1° Secundaria · Chacsinkín, Yucatán</span>
+      </div>
+      <h1 class="hero-title">Portal de <em>Pronunciación</em> e Interacción</h1>
+      <p class="hero-subtitle">
+        Practica inglés todos los días desde tu celular durante 10 minutos. Toca <strong>Normal 1.0x</strong> para escuchar la velocidad natural o <strong>Lento 0.5x</strong> para escuchar palabra por palabra bien despacio.
+      </p>
+      <div class="hero-legend">
+        <span class="legend-chip">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          Normal 1.0x = Ritmo de clase
+        </span>
+        <span class="legend-chip">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Lento 0.5x = Muy despacio con pausas
+        </span>
+      </div>
+    </header>
+
+    <!-- Progress & Filter Panel -->
+    <section class="dashboard-panel" aria-label="Progreso y filtros">
+      <div class="progress-header">
+        <div class="progress-stats">
+          <span class="progress-figure" id="mastered-count">0 / 0</span>
+          <span class="progress-label" id="mastered-label">palabras marcadas como dominadas (0%)</span>
+        </div>
+        <div class="progress-actions">
+          <button type="button" class="btn-utility btn-stop" id="stop-audio-btn" onclick="stopAllSpeech()" style="display: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="2"/>
+            </svg>
+            Detener audio
+          </button>
+          <button type="button" class="btn-utility" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            Reiniciar avance
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="audio-status-bar" aria-live="polite">
+        <div class="audio-status-text">
+          <span class="status-dot" id="audio-status-dot"></span>
+          <span id="audio-status-message">Listo para practicar. Elige cualquier tarjeta y presiona un botón de audio.</span>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="field-group">
+          <label for="search-vocab" class="field-label">Buscar palabra o frase</label>
+          <input id="search-vocab" type="search" class="search-input" placeholder="Ej. morning, twelve, pencil..." oninput="onSearchInput(this.value)">
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Filtrar por bloque temático</span>
+          <div class="filter-pills" role="group" aria-label="Bloques temáticos">
+            <button type="button" class="pill-btn active" data-filter="all" onclick="setBlockFilter('all')">Todos (3 bloques)</button>
+            <button type="button" class="pill-btn" data-filter="1" onclick="setBlockFilter('1')">Bloque 1: Saludos y Aula</button>
+            <button type="button" class="pill-btn" data-filter="2" onclick="setBlockFilter('2')">Bloque 2: Identidad y Números</button>
+            <button type="button" class="pill-btn" data-filter="3" onclick="setBlockFilter('3')">Bloque 3: Escuela y Vida</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty search result message -->
+    <div class="empty-state" id="empty-search-state" role="status">
+      <h2 class="block-title">No encontramos coincidencias</h2>
+      <p class="block-desc">No hay palabras que coincidan con tu búsqueda en este filtro.</p>
+      <div>
+        <button type="button" class="pill-btn active" onclick="clearFilters()">Mostrar todas las tarjetas</button>
+      </div>
+    </div>
+
+    <!-- BLOCK 1: Greetings, Courtesy & Classroom Commands (TPR) -->
+    <section class="block-section" data-block="1" id="block-1">
+      <div class="block-header">
+        <div>
+          <span class="block-kicker">Bloque 1</span>
+          <h2 class="block-title">Saludos, Cortesía y Comandos del Aula</h2>
+          <p class="block-desc">Expresiones para saludar al llegar, despedirse con respeto y seguir instrucciones en clase.</p>
+        </div>
+        <span class="block-count-badge" id="block-1-count">0 tarjetas</span>
+      </div>
+      <div class="card-grid" id="grid-block-1"></div>
+    </section>
+
+    <!-- BLOCK 2: Personal Identity, Numbers (1-15) & Pronouns -->
+    <section class="block-section" data-block="2" id="block-2">
+      <div class="block-header">
+        <div>
+          <span class="block-kicker">Bloque 2</span>
+          <h2 class="block-title">Identidad Personal, Números (1–15) y Pronombres</h2>
+          <p class="block-desc">Presenta tu nombre, tu edad, tu comunidad en Yucatán y domina los pronombres personales.</p>
+        </div>
+        <span class="block-count-badge" id="block-2-count">0 tarjetas</span>
+      </div>
+
+      <!-- Featured Pronouns Card ("I", "You", "He", "She") -->
+      <article class="pronouns-card" id="pronouns-featured-card">
+        <div class="pronouns-card-header">
+          <div>
+            <span class="card-category-tag">Pronombres Personales</span>
+            <h3 class="subsection-heading" style="margin-top: var(--space-xs);">Tarjeta de Pronombres: I, You, He, She</h3>
+          </div>
+          <button type="button" class="mastery-btn" id="mastery-btn-pronouns-group" aria-pressed="false" onclick="toggleMastered('pronouns-group')">
+            <span aria-hidden="true">✓</span> Dominada
+          </button>
+        </div>
+        <div class="pronouns-grid" id="pronouns-grid"></div>
+      </article>
+
+      <h3 class="subsection-heading">Presentación personal y preguntas clave</h3>
+      <div class="card-grid" id="grid-block-2-identity"></div>
+
+      <h3 class="subsection-heading">Números del 1 al 15</h3>
+      <div class="card-grid" id="grid-block-2-numbers"></div>
+    </section>
+
+    <!-- BLOCK 3: School Objects, Emotions & Everyday Words -->
+    <section class="block-section" data-block="3" id="block-3">
+      <div class="block-header">
+        <div>
+          <span class="block-kicker">Bloque 3</span>
+          <h2 class="block-title">Objetos Escolares, Emociones y Palabras Cotidianas</h2>
+          <p class="block-desc">Útiles escolares, sentimientos y el puente de sonidos entre el maya, el español y el inglés.</p>
+        </div>
+        <span class="block-count-badge" id="block-3-count">0 tarjetas</span>
+      </div>
+
+      <h3 class="subsection-heading">Objetos del aula y emociones</h3>
+      <div class="card-grid" id="grid-block-3-school"></div>
+
+      <h3 class="subsection-heading">Palabras cotidianas y Puente Maya–Inglés</h3>
+      <div class="card-grid" id="grid-block-3-everyday"></div>
+    </section>
+
+    <!-- Interactive Listening Quiz -->
+    <section class="quiz-panel" id="listening-quiz" aria-label="Reto de escucha">
+      <div class="quiz-top">
+        <div>
+          <span class="card-category-tag">Práctica interactiva</span>
+          <h2 class="block-title" style="margin-top: var(--space-xs);">Reto de Escucha: ¿Qué palabra escuchaste?</h2>
+        </div>
+        <span class="quiz-score-pill" id="quiz-score-pill">Aciertos: 0 · Racha: 0</span>
+      </div>
+      <p class="block-desc" style="margin: 0;">Presiona uno de los botones para escuchar el audio secreto y selecciona la tarjeta correcta.</p>
+
+      <div class="quiz-audio-controls">
+        <button type="button" class="btn-audio btn-normal" onclick="playQuizPrompt('normal')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          Escuchar Normal 1.0x
+        </button>
+        <button type="button" class="btn-audio btn-slow" onclick="playQuizPrompt('slow')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Escuchar Lento 0.5x
+        </button>
+      </div>
+
+      <div class="quiz-options" id="quiz-options"></div>
+
+      <div class="quiz-feedback" id="quiz-feedback" aria-live="polite">
+        <span id="quiz-feedback-text">Toca "Escuchar Normal 1.0x" o "Escuchar Lento 0.5x" para comenzar.</span>
+        <button type="button" class="btn-next-quiz" id="next-quiz-btn" onclick="nextQuizQuestion()" style="display: none;">Siguiente reto →</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div><strong>Escuela Secundaria Estatal #77 "Sor Juana Inés de la Cruz"</strong> · Clave 31EES0091Q · Chacsinkín, Yucatán</div>
+      <div>Material de apoyo de 1er Grado — Teacher Jose Luis Sanchez. Basado en la planeación de inglés, guía de comandos TPR, alfabeto y puente fonético Maya–Español–Inglés.</div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM DATA (Grounded in Chacsinkín 1° Secundaria Sources)
+    // =========================================================================
+    const PRONOUN_ITEMS = [
+      {
+        id: `pron-i`,
+        english: `I`,
+        tts: `eye`, // Strictly "eye" (equivalent to "I") so mobile/desktop TTS never says "Capital I"
+        phonetic: `/Ai/`,
+        spanish: `Yo`
+      },
+      {
+        id: `pron-you`,
+        english: `You`,
+        tts: `You`,
+        phonetic: `/Yu/`,
+        spanish: `Tú / Usted`
+      },
+      {
+        id: `pron-he`,
+        english: `He`,
+        tts: `He`,
+        phonetic: `/Ji/`,
+        spanish: `Él`
+      },
+      {
+        id: `pron-she`,
+        english: `She`,
+        tts: `She`,
+        phonetic: `/Shi/`,
+        spanish: `Ella`
+      }
+    ];
+
+    const VOCAB_ITEMS = [
+      // --- BLOCK 1: Greetings, Courtesy & Classroom Commands (TPR) ---
+      {
+        id: `b1-good-morning`,
+        block: `1`,
+        subgroup: `block-1`,
+        category: `Saludo`,
+        english: `Good morning!`,
+        tts: `Good morning!`,
+        phonetic: `/Gud mór-ning/`,
+        spanish: `¡Buenos días! (saludo matutino)`
+      },
+      {
+        id: `b1-good-afternoon`,
+        block: `1`,
+        subgroup: `block-1`,
+        category: `Saludo`,
+        english: `Good afternoon!`,
+        tts: `Good afternoon!`,
+        phonetic: `/Gud áf-ter-nun/`,
+        spanish: `¡Buenas tardes!`
+      },
+      {
+        id: `b1-good-evening`,
+        block: `1`,
+        subgroup: `block-1`,
+        category: `Saludo`,
+        english: `Good evening!`,
+        tts: `Good evening!`,
+        phonetic: `/Gud ív-ning/`,
+        spanish: `¡Buenas noches! (al llegar)`
+      },
+      {
+        id: `b1-good-night`,
+        block: `1`,
+        subgroup: `block-1`,
+        category: `Despedida`,
+        english: `Good night!`,
+        tts: `Good night!`,
+        phonetic: `/Gud náit/`,
+        spanish: `¡Buenas noches! (al irse a dormir o despedirse)`
+      },
+      {
+        id: `b1-hello-hi`,
+        block: `1`,
+        subgroup: `block-1`,
+        category: `Saludo`,
+        english: `Hello! / Hi!`,
+        tts: `Hello! Hi!`,
+        phonetic: `/Je-lóu! Jai!/`,
+        spanish: `¡Hola!`,
+        tip: `Puente Maya: La "H" suena suave y aspirada como en Hool.`
+      },
+      {
+        id: `b1-see-you-later`,
+        block: `1`,
+        subgroup: `block-1`,
+        category: `Despedida`,
+        english: `See you later!`,
+        tts: `See you later!`,
+        phonetic: `/Si yu léi-ter/`,
+        spanish: `¡Hasta luego! / ¡Nos vemos después!`
+      },
+      {
+        id: `b1-nice-day`,
+        block: `1`,
+        subgroup: `block-1`,
+        category: `Cortesía`,
+        english: `Have a nice day!`,
+        tts: `Have a nice day!`,
+        phonetic: `/Jav a náis dei/`,
+        spanish: `¡Que tengas un buen día!`
+      },
+      {
+        id: `b1-stand-up`,
+        block: `1`,
+        subgroup: `block-1`,
+        category: `Comando TPR`,
+        english: `Stand up!`,
+        tts: `Stand up!`,
+        phonetic: `/Stand ap/`,
+        spanish: `¡Levántate! / ¡Ponte de pie!`
+      },
+      {
+        id: `b1-sit-down`,
+        block: `1`,
+        subgroup: `block-1`,
+        category: `Comando TPR`,
+        english: `Sit down!`,
+        tts: `Sit down!`,
+        phonetic: `/Sit dáun/`,
+        spanish: `¡Siéntate!`
+      },
+      {
+        id: `b1-open-notebook`,
+        block: `1`,
+        subgroup: `block-1`,
+        category: `Comando TPR`,
+        english: `Open your notebook!`,
+        tts: `Open your notebook!`,
+        phonetic: `/Óu-pen yur nóut-buk/`,
+        spanish: `¡Abre tu cuaderno!`
+      },
+      {
+        id: `b1-raise-hand`,
+        block: `1`,
+        subgroup: `block-1`,
+        category: `Regla del aula`,
+        english: `Raise your hand!`,
+        tts: `Raise your hand!`,
+        phonetic: `/Réis yur jand/`,
+        spanish: `¡Levanta la mano!`
+      },
+      {
+        id: `b1-question`,
+        block: `1`,
+        subgroup: `block-1`,
+        category: `Cortesía en clase`,
+        english: `I have a question!`,
+        tts: `I have a question!`,
+        phonetic: `/Ai jav a kués-chan/`,
+        spanish: `¡Tengo una pregunta!`
+      },
+      {
+        id: `b1-slow-down`,
+        block: `1`,
+        subgroup: `block-1`,
+        category: `Cortesía en clase`,
+        english: `Slow down, please!`,
+        tts: `Slow down, please!`,
+        phonetic: `/Slóu dáun, plis/`,
+        spanish: `¡Más despacio, por favor!`
+      },
+
+      // --- BLOCK 2: Personal Identity & Questions ---
+      {
+        id: `b2-my-name`,
+        block: `2`,
+        subgroup: `block-2-identity`,
+        category: `Identidad`,
+        english: `My name is...`,
+        tts: `My name is`,
+        phonetic: `/Mai néim is.../`,
+        spanish: `Mi nombre es...`
+      },
+      {
+        id: `b2-years-old`,
+        block: `2`,
+        subgroup: `block-2-identity`,
+        category: `Edad`,
+        english: `I am twelve years old.`,
+        tts: `I am twelve years old.`,
+        phonetic: `/Ai am tuélv yirs óuld/`,
+        spanish: `Tengo 12 años.`
+      },
+      {
+        id: `b2-live-in`,
+        block: `2`,
+        subgroup: `block-2-identity`,
+        category: `Comunidad`,
+        english: `I live in Chacsinkín.`,
+        tts: `I live in Chacsinkín.`,
+        phonetic: `/Ai liv in Chac-sin-kín/`,
+        spanish: `Yo vivo en Chacsinkín.`,
+        tip: `Ojo: "live" se pronuncia /liv/ con "i" corta, no /laiv/.`
+      },
+      {
+        id: `b2-how-are-you`,
+        block: `2`,
+        subgroup: `block-2-identity`,
+        category: `Pregunta WH`,
+        english: `How are you today?`,
+        tts: `How are you today?`,
+        phonetic: `/Jáu ar yu tu-déi?/`,
+        spanish: `¿Cómo estás hoy?`
+      },
+      {
+        id: `b2-how-old`,
+        block: `2`,
+        subgroup: `block-2-identity`,
+        category: `Pregunta WH`,
+        english: `How old are you?`,
+        tts: `How old are you?`,
+        phonetic: `/Jáu óuld ar yu?/`,
+        spanish: `¿Cuántos años tienes?`
+      },
+      {
+        id: `b2-where-live`,
+        block: `2`,
+        subgroup: `block-2-identity`,
+        category: `Pregunta WH`,
+        english: `Where do you live?`,
+        tts: `Where do you live?`,
+        phonetic: `/Uér du yu liv?/`,
+        spanish: `¿Dónde vives?`
+      },
+
+      // --- BLOCK 2: Numbers 1 to 15 ---
+      { id: `b2-num-1`, block: `2`, subgroup: `block-2-numbers`, category: `Número 1`, english: `1 · One`, tts: `One`, phonetic: `/Uán/`, spanish: `Uno` },
+      { id: `b2-num-2`, block: `2`, subgroup: `block-2-numbers`, category: `Número 2`, english: `2 · Two`, tts: `Two`, phonetic: `/Tu/`, spanish: `Dos` },
+      { id: `b2-num-3`, block: `2`, subgroup: `block-2-numbers`, category: `Número 3`, english: `3 · Three`, tts: `Three`, phonetic: `/Zri/`, spanish: `Tres` },
+      { id: `b2-num-4`, block: `2`, subgroup: `block-2-numbers`, category: `Número 4`, english: `4 · Four`, tts: `Four`, phonetic: `/For/`, spanish: `Cuatro` },
+      { id: `b2-num-5`, block: `2`, subgroup: `block-2-numbers`, category: `Número 5`, english: `5 · Five`, tts: `Five`, phonetic: `/Fáiv/`, spanish: `Cinco` },
+      { id: `b2-num-6`, block: `2`, subgroup: `block-2-numbers`, category: `Número 6`, english: `6 · Six`, tts: `Six`, phonetic: `/Siks/`, spanish: `Seis` },
+      { id: `b2-num-7`, block: `2`, subgroup: `block-2-numbers`, category: `Número 7`, english: `7 · Seven`, tts: `Seven`, phonetic: `/Sé-ven/`, spanish: `Siete` },
+      { id: `b2-num-8`, block: `2`, subgroup: `block-2-numbers`, category: `Número 8`, english: `8 · Eight`, tts: `Eight`, phonetic: `/Éit/`, spanish: `Ocho` },
+      { id: `b2-num-9`, block: `2`, subgroup: `block-2-numbers`, category: `Número 9`, english: `9 · Nine`, tts: `Nine`, phonetic: `/Náin/`, spanish: `Nueve` },
+      { id: `b2-num-10`, block: `2`, subgroup: `block-2-numbers`, category: `Número 10`, english: `10 · Ten`, tts: `Ten`, phonetic: `/Ten/`, spanish: `Diez` },
+      { id: `b2-num-11`, block: `2`, subgroup: `block-2-numbers`, category: `Número 11`, english: `11 · Eleven`, tts: `Eleven`, phonetic: `/I-lé-ven/`, spanish: `Once` },
+      { id: `b2-num-12`, block: `2`, subgroup: `block-2-numbers`, category: `Número 12`, english: `12 · Twelve`, tts: `Twelve`, phonetic: `/Tuélv/`, spanish: `Doce` },
+      { id: `b2-num-13`, block: `2`, subgroup: `block-2-numbers`, category: `Número 13`, english: `13 · Thirteen`, tts: `Thirteen`, phonetic: `/Zer-tín/`, spanish: `Trece` },
+      { id: `b2-num-14`, block: `2`, subgroup: `block-2-numbers`, category: `Número 14`, english: `14 · Fourteen`, tts: `Fourteen`, phonetic: `/For-tín/`, spanish: `Catorce` },
+      { id: `b2-num-15`, block: `2`, subgroup: `block-2-numbers`, category: `Número 15`, english: `15 · Fifteen`, tts: `Fifteen`, phonetic: `/Fif-tín/`, spanish: `Quince` },
+
+      // --- BLOCK 3: School Objects, Emotions & Everyday Words ---
+      {
+        id: `b3-pencil`,
+        block: `3`,
+        subgroup: `block-3-school`,
+        category: `Objeto escolar`,
+        english: `Pencil`,
+        tts: `Pencil`,
+        phonetic: `/Pén-sil/`,
+        spanish: `Lápiz`
+      },
+      {
+        id: `b3-book`,
+        block: `3`,
+        subgroup: `block-3-school`,
+        category: `Objeto escolar`,
+        english: `Book`,
+        tts: `Book`,
+        phonetic: `/Buk/`,
+        spanish: `Libro`
+      },
+      {
+        id: `b3-notebook`,
+        block: `3`,
+        subgroup: `block-3-school`,
+        category: `Objeto escolar`,
+        english: `Notebook`,
+        tts: `Notebook`,
+        phonetic: `/Nóut-buk/`,
+        spanish: `Cuaderno`
+      },
+      {
+        id: `b3-chair`,
+        block: `3`,
+        subgroup: `block-3-school`,
+        category: `Objeto escolar`,
+        english: `Chair`,
+        tts: `Chair`,
+        phonetic: `/Cher/`,
+        spanish: `Silla`
+      },
+      {
+        id: `b3-table`,
+        block: `3`,
+        subgroup: `block-3-school`,
+        category: `Objeto escolar`,
+        english: `Table`,
+        tts: `Table`,
+        phonetic: `/Téi-bol/`,
+        spanish: `Mesa`
+      },
+      {
+        id: `b3-happy`,
+        block: `3`,
+        subgroup: `block-3-school`,
+        category: `Emoción`,
+        english: `I am happy!`,
+        tts: `I am happy!`,
+        phonetic: `/Ai am já-pi/`,
+        spanish: `¡Estoy feliz!`
+      },
+      {
+        id: `b3-sad`,
+        block: `3`,
+        subgroup: `block-3-school`,
+        category: `Emoción`,
+        english: `I am sad.`,
+        tts: `I am sad.`,
+        phonetic: `/Ai am sad/`,
+        spanish: `Estoy triste.`
+      },
+      {
+        id: `b3-angry`,
+        block: `3`,
+        subgroup: `block-3-school`,
+        category: `Emoción`,
+        english: `I am angry.`,
+        tts: `I am angry.`,
+        phonetic: `/Ai am án-gri/`,
+        spanish: `Estoy enojado / enojada.`
+      },
+      {
+        id: `b3-tired`,
+        block: `3`,
+        subgroup: `block-3-school`,
+        category: `Emoción`,
+        english: `I am tired.`,
+        tts: `I am tired.`,
+        phonetic: `/Ai am tá-ierd/`,
+        spanish: `Estoy cansado / cansada.`
+      },
+      {
+        id: `b3-excited`,
+        block: `3`,
+        subgroup: `block-3-school`,
+        category: `Emoción`,
+        english: `I am excited!`,
+        tts: `I am excited!`,
+        phonetic: `/Ai am ek-sái-ted/`,
+        spanish: `¡Estoy emocionado / emocionada!`
+      },
+      {
+        id: `b3-wifi`,
+        block: `3`,
+        subgroup: `block-3-everyday`,
+        category: `Palabra cotidiana`,
+        english: `Wi-Fi`,
+        tts: `Wi-Fi`,
+        phonetic: `/Uái-fái/`,
+        spanish: `Conexión inalámbrica`
+      },
+      {
+        id: `b3-chat`,
+        block: `3`,
+        subgroup: `block-3-everyday`,
+        category: `Palabra cotidiana`,
+        english: `Chat`,
+        tts: `Chat`,
+        phonetic: `/Chat/`,
+        spanish: `Conversación por mensaje`
+      },
+      {
+        id: `b3-bye`,
+        block: `3`,
+        subgroup: `block-3-everyday`,
+        category: `Palabra cotidiana`,
+        english: `Bye-bye!`,
+        tts: `Bye-bye!`,
+        phonetic: `/Bái-bái/`,
+        spanish: `¡Adiós!`
+      },
+      {
+        id: `b3-cash`,
+        block: `3`,
+        subgroup: `block-3-everyday`,
+        category: `Puente Maya–Inglés`,
+        english: `Cash`,
+        tts: `Cash`,
+        phonetic: `/Kash/`,
+        spanish: `Efectivo`,
+        tip: `Suena parecido a "Kaax" (gallina en maya).`
+      },
+      {
+        id: `b3-boots`,
+        block: `3`,
+        subgroup: `block-3-everyday`,
+        category: `Puente Maya–Inglés`,
+        english: `Boots`,
+        tts: `Boots`,
+        phonetic: `/Buts/`,
+        spanish: `Botas`,
+        tip: `Suena parecido a "Búuts'" (humo en maya).`
+      },
+      {
+        id: `b3-hall`,
+        block: `3`,
+        subgroup: `block-3-everyday`,
+        category: `Puente Maya–Inglés`,
+        english: `Hall`,
+        tts: `Hall`,
+        phonetic: `/Jol/`,
+        spanish: `Pasillo`,
+        tip: `Suena parecido a "Hool" (hueco en maya) con "H" aspirada.`
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const appState = {
+      masteredIds: [],
+      activeFilter: `all`,
+      searchQuery: ``,
+      quizCorrect: 0,
+      quizStreak: 0
+    };
+
+    const TOTAL_TRACKABLE = VOCAB_ITEMS.length + 1; // +1 for featured Pronouns card
+
+    // =========================================================================
+    // 3. WEB SPEECH SYNTHESIS ENGINE (Mobile-Proof Normal 0.8 & Slow 0.35 + Pauses)
+    // =========================================================================
+    let speechSessionId = 0;
+    let speechGapTimer = null;
+    let selectedEnglishVoice = null;
+    let activeCardElement = null;
+    let activeBtnElement = null;
+
+    function resolveEnglishVoice() {
+      if (!(`speechSynthesis` in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return null;
+
+      // Prefer clear US English, then UK English, then any English voice
+      const enUS = voices.find(v => v.lang && v.lang.toLowerCase() === `en-us`);
+      if (enUS) return enUS;
+      const enGB = voices.find(v => v.lang && v.lang.toLowerCase() === `en-gb`);
+      if (enGB) return enGB;
+      const anyEn = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(`en`));
+      return anyEn || null;
+    }
+
+    if (`speechSynthesis` in window) {
+      selectedEnglishVoice = resolveEnglishVoice();
+      window.speechSynthesis.onvoiceschanged = function () {
+        selectedEnglishVoice = resolveEnglishVoice();
+      };
+    }
+
+    function updateAudioStatus(message, isSpeaking) {
+      const msgEl = document.getElementById(`audio-status-message`);
+      const dotEl = document.getElementById(`audio-status-dot`);
+      const stopBtn = document.getElementById(`stop-audio-btn`);
+      if (msgEl) msgEl.textContent = message;
+      if (dotEl) {
+        if (isSpeaking) dotEl.classList.add(`speaking`);
+        else dotEl.classList.remove(`speaking`);
+      }
+      if (stopBtn) {
+        stopBtn.style.display = isSpeaking ? `inline-flex` : `none`;
+      }
+    }
+
+    function clearPlayingHighlights() {
+      if (activeCardElement) {
+        activeCardElement.classList.remove(`is-playing`);
+        activeCardElement = null;
+      }
+      if (activeBtnElement) {
+        activeBtnElement.classList.remove(`is-active`);
+        activeBtnElement = null;
+      }
+    }
+
+    function stopAllSpeech() {
+      speechSessionId += 1;
+      if (speechGapTimer !== null) {
+        clearTimeout(speechGapTimer);
+        speechGapTimer = null;
+      }
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+      }
+      clearPlayingHighlights();
+      updateAudioStatus(`Audio detenido. Elige cualquier palabra para volver a practicar.`, false);
+    }
+
+    function sanitizeSpeechText(rawText, isPronounI) {
+      const trimmed = String(rawText || ``).trim();
+      // CRITICAL PRONOUN "I" TTS FIX:
+      // Strictly pass "eye" (accepted equivalent of "I") so no mobile/desktop TTS says "Capital I"
+      if (isPronounI || trimmed === `I`) {
+        return `eye`;
+      }
+      return trimmed;
+    }
+
+    function speakPhrase(rawText, mode, cardEl, btnEl, displayLabel, isPronounI) {
+      const session = ++speechSessionId;
+      if (speechGapTimer !== null) {
+        clearTimeout(speechGapTimer);
+        speechGapTimer = null;
+      }
+
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      clearPlayingHighlights();
+      if (cardEl) {
+        cardEl.classList.add(`is-playing`);
+        activeCardElement = cardEl;
+      }
+      if (btnEl) {
+        btnEl.classList.add(`is-active`);
+        activeBtnElement = btnEl;
+      }
+
+      const spokenText = sanitizeSpeechText(rawText, isPronounI);
+      const labelShown = displayLabel || rawText;
+
+      if (!(`speechSynthesis` in window) || typeof SpeechSynthesisUtterance === `undefined`) {
+        updateAudioStatus(`Tu navegador no soporta voz automática, pero puedes leer la guía fonética de "${labelShown}".`, false);
+        speechGapTimer = setTimeout(function () {
+          if (session === speechSessionId) clearPlayingHighlights();
+        }, 1200);
+        return;
+      }
+
+      if (!selectedEnglishVoice) {
+        selectedEnglishVoice = resolveEnglishVoice();
+      }
+
+      // Small 60ms delay after cancel() prevents Android Chrome from dropping the utterance
+      speechGapTimer = setTimeout(function () {
+        if (session !== speechSessionId) return;
+
+        if (mode === `slow`) {
+          // CRITICAL SPEED FIX:
+          // Set rate = 0.35 and for multi-word phrases insert 420ms pauses word-by-word
+          // so mobile browsers that clamp low speech rates still sound dramatically slower!
+          const words = spokenText.split(/\s+/).filter(Boolean);
+          if (words.length <= 1) {
+            const utt = new SpeechSynthesisUtterance(spokenText);
+            utt.lang = `en-US`;
+            if (selectedEnglishVoice) utt.voice = selectedEnglishVoice;
+            utt.rate = 0.35;
+            utt.pitch = 1.0;
+
+            updateAudioStatus(`Reproduciendo LENTO (0.5x): "${labelShown}"`, true);
+
+            utt.onend = function () {
+              if (session !== speechSessionId) return;
+              clearPlayingHighlights();
+              updateAudioStatus(`Listo. Escuchaste "${labelShown}" a velocidad lenta.`, false);
+            };
+            utt.onerror = function () {
+              if (session !== speechSessionId) return;
+              clearPlayingHighlights();
+              updateAudioStatus(`Listo para practicar.`, false);
+            };
+            window.speechSynthesis.speak(utt);
+          } else {
+            let wordIdx = 0;
+            function speakNextSlowWord() {
+              if (session !== speechSessionId) return;
+              if (wordIdx >= words.length) {
+                clearPlayingHighlights();
+                updateAudioStatus(`Listo. Escuchaste "${labelShown}" palabra por palabra (Lento 0.5x).`, false);
+                return;
+              }
+              const word = words[wordIdx];
+              const utt = new SpeechSynthesisUtterance(word);
+              utt.lang = `en-US`;
+              if (selectedEnglishVoice) utt.voice = selectedEnglishVoice;
+              utt.rate = 0.38;
+              utt.pitch = 1.0;
+
+              updateAudioStatus(`Lento 0.5x — palabra ${wordIdx + 1} de ${words.length}: "${word}"`, true);
+
+              utt.onend = function () {
+                if (session !== speechSessionId) return;
+                wordIdx += 1;
+                if (wordIdx < words.length) {
+                  speechGapTimer = setTimeout(speakNextSlowWord, 420);
+                } else {
+                  clearPlayingHighlights();
+                  updateAudioStatus(`Listo. Escuchaste "${labelShown}" palabra por palabra (Lento 0.5x).`, false);
+                }
+              };
+              utt.onerror = function () {
+                if (session !== speechSessionId) return;
+                clearPlayingHighlights();
+                updateAudioStatus(`Listo para practicar.`, false);
+              };
+              window.speechSynthesis.speak(utt);
+            }
+            speakNextSlowWord();
+          }
+        } else {
+          // NORMAL 1.0x -> rate = 0.8 (relaxed natural learning speed)
+          const utt = new SpeechSynthesisUtterance(spokenText);
+          utt.lang = `en-US`;
+          if (selectedEnglishVoice) utt.voice = selectedEnglishVoice;
+          utt.rate = 0.8;
+          utt.pitch = 1.0;
+
+          updateAudioStatus(`Reproduciendo NORMAL (1.0x): "${labelShown}"`, true);
+
+          utt.onend = function () {
+            if (session !== speechSessionId) return;
+            clearPlayingHighlights();
+            updateAudioStatus(`Listo. Escuchaste "${labelShown}" a velocidad normal.`, false);
+          };
+          utt.onerror = function () {
+            if (session !== speechSessionId) return;
+            clearPlayingHighlights();
+            updateAudioStatus(`Listo para practicar.`, false);
+          };
+          window.speechSynthesis.speak(utt);
+        }
+      }, 60);
+    }
+
+    // =========================================================================
+    // 4. RENDERING CARDS & PRONOUNS
+    // =========================================================================
+    function createSpeakerSvg() {
+      return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`;
+    }
+
+    function createSlowSvg() {
+      return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+    }
+
+    function renderPronounsCard() {
+      const grid = document.getElementById(`pronouns-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = PRONOUN_ITEMS.map(function (p) {
+        return `
+          <div class="pronoun-tile" id="tile-${p.id}">
+            <div class="pronoun-top">
+              <span class="pronoun-word">${p.english}</span>
+              <span class="pronoun-spanish">${p.spanish}</span>
+            </div>
+            <span class="phonetic-pill">${p.phonetic}</span>
+            <div class="audio-btn-row">
+              <button type="button" class="btn-audio btn-normal" onclick="playPronoun('${p.id}', 'normal', this)">
+                ${createSpeakerSvg()}
+                Normal 1.0x
+              </button>
+              <button type="button" class="btn-audio btn-slow" onclick="playPronoun('${p.id}', 'slow', this)">
+                ${createSlowSvg()}
+                Lento 0.5x
+              </button>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderVocabCards() {
+      const containers = {
+        'block-1': document.getElementById(`grid-block-1`),
+        'block-2-identity': document.getElementById(`grid-block-2-identity`),
+        'block-2-numbers': document.getElementById(`grid-block-2-numbers`),
+        'block-3-school': document.getElementById(`grid-block-3-school`),
+        'block-3-everyday': document.getElementById(`grid-block-3-everyday`)
+      };
+
+      Object.keys(containers).forEach(function (key) {
+        if (containers[key]) containers[key].innerHTML = ``;
+      });
+
+      VOCAB_ITEMS.forEach(function (item) {
+        const target = containers[item.subgroup];
+        if (!target) return;
+
+        const isMastered = appState.masteredIds.includes(item.id);
+        const wrapper = document.createElement(`div`);
+        wrapper.className = `card-wrapper`;
+        wrapper.dataset.itemId = item.id;
+        wrapper.dataset.block = item.block;
+        wrapper.dataset.search = `${item.english} ${item.spanish} ${item.phonetic} ${item.category}`.toLowerCase();
+
+        const tipHtml = item.tip ? `<p class="maya-tip">${item.tip}</p>` : ``;
+
+        wrapper.innerHTML = `
+          <article class="vocab-card ${isMastered ? `is-mastered` : ``}" id="card-${item.id}">
+            <div>
+              <div class="card-top-meta">
+                <span class="card-category-tag">${item.category}</span>
+                <button type="button" class="mastery-btn" id="mastery-btn-${item.id}" aria-pressed="${isMastered ? `true` : `false`}" onclick="toggleMastered('${item.id}')">
+                  <span aria-hidden="true">✓</span> ${isMastered ? `Dominada` : `Dominar`}
+                </button>
+              </div>
+              <div class="card-content" style="margin-top: var(--space-sm);">
+                <h4 class="english-phrase">${item.english}</h4>
+                <span class="phonetic-pill">${item.phonetic}</span>
+                <p class="spanish-meaning">${item.spanish}</p>
+                ${tipHtml}
+              </div>
+            </div>
+            <div class="audio-btn-row">
+              <button type="button" class="btn-audio btn-normal" onclick="playVocab('${item.id}', 'normal', this)">
+                ${createSpeakerSvg()}
+                Normal 1.0x
+              </button>
+              <button type="button" class="btn-audio btn-slow" onclick="playVocab('${item.id}', 'slow', this)">
+                ${createSlowSvg()}
+                Lento 0.5x
+              </button>
+            </div>
+          </article>
+        `;
+        target.appendChild(wrapper);
+      });
+    }
+
+    // =========================================================================
+    // 5. INTERACTION HANDLERS (HOISTED FUNCTIONS)
+    // =========================================================================
+    function playPronoun(pronounId, mode, btnEl) {
+      const p = PRONOUN_ITEMS.find(item => item.id === pronounId);
+      if (!p) return;
+      const tileEl = document.getElementById(`tile-${p.id}`);
+      const isI = p.english === `I`;
+      speakPhrase(p.tts, mode, tileEl, btnEl, p.english, isI);
+    }
+
+    function playVocab(itemId, mode, btnEl) {
+      const item = VOCAB_ITEMS.find(v => v.id === itemId);
+      if (!item) return;
+      const cardEl = document.getElementById(`card-${item.id}`);
+      speakPhrase(item.tts, mode, cardEl, btnEl, item.english, false);
+    }
+
+    function toggleMastered(itemId) {
+      const idx = appState.masteredIds.indexOf(itemId);
+      let nowMastered = false;
+      if (idx === -1) {
+        appState.masteredIds.push(itemId);
+        nowMastered = true;
+      } else {
+        appState.masteredIds.splice(idx, 1);
+        nowMastered = false;
+      }
+
+      const btn = document.getElementById(`mastery-btn-${itemId}`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, nowMastered ? `true` : `false`);
+        btn.innerHTML = `<span aria-hidden="true">✓</span> ${nowMastered ? `Dominada` : `Dominar`}`;
+      }
+
+      const card = document.getElementById(`card-${itemId}`);
+      if (card) {
+        if (nowMastered) card.classList.add(`is-mastered`);
+        else card.classList.remove(`is-mastered`);
+      }
+
+      updateProgressDisplay();
+      persistState();
+    }
+
+    function updateProgressDisplay() {
+      const count = appState.masteredIds.length;
+      const pct = Math.round((count / TOTAL_TRACKABLE) * 100);
+      const countEl = document.getElementById(`mastered-count`);
+      const labelEl = document.getElementById(`mastered-label`);
+      const fillEl = document.getElementById(`progress-fill`);
+      const trackEl = document.getElementById(`progress-bar-track`);
+
+      if (countEl) countEl.textContent = `${count} / ${TOTAL_TRACKABLE}`;
+      if (labelEl) labelEl.textContent = `tarjetas marcadas como dominadas (${pct}%)`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (trackEl) trackEl.setAttribute(`aria-valuenow`, String(pct));
+    }
+
+    function setBlockFilter(filterVal) {
+      appState.activeFilter = filterVal;
+      const pills = document.querySelectorAll(`.pill-btn[data-filter]`);
+      pills.forEach(function (pill) {
+        if (pill.dataset.filter === filterVal) pill.classList.add(`active`);
+        else pill.classList.remove(`active`);
+      });
+      applyFilters();
+      persistState();
+    }
+
+    function onSearchInput(val) {
+      appState.searchQuery = String(val || ``).trim().toLowerCase();
+      applyFilters();
+    }
+
+    function clearFilters() {
+      appState.activeFilter = `all`;
+      appState.searchQuery = ``;
+      const searchEl = document.getElementById(`search-vocab`);
+      if (searchEl) searchEl.value = ``;
+      setBlockFilter(`all`);
+    }
+
+    function applyFilters() {
+      const q = appState.searchQuery;
+      const blockFilter = appState.activeFilter;
+      const wrappers = document.querySelectorAll(`.card-wrapper`);
+
+      const blockVisibleCounts = { '1': 0, '2': 0, '3': 0 };
+
+      wrappers.forEach(function (w) {
+        const b = w.dataset.block;
+        const matchesBlock = blockFilter === `all` || blockFilter === b;
+        const matchesQuery = !q || (w.dataset.search && w.dataset.search.includes(q));
+        const card = w.querySelector(`.vocab-card`);
+        if (matchesBlock && matchesQuery) {
+          w.style.display = ``;
+          if (card) card.classList.remove(`is-hidden`);
+          blockVisibleCounts[b] += 1;
+        } else {
+          w.style.display = `none`;
+          if (card) card.classList.add(`is-hidden`);
+        }
+      });
+
+      // Handle featured pronouns card visibility in Block 2
+      const pronounsCard = document.getElementById(`pronouns-featured-card`);
+      let pronounsVisible = false;
+      if (pronounsCard) {
+        const pronounsText = `pronombres i you he she yo tu el ella`;
+        const matchesBlock2 = blockFilter === `all` || blockFilter === `2`;
+        const matchesQuery = !q || pronounsText.includes(q);
+        pronounsVisible = matchesBlock2 && matchesQuery;
+        pronounsCard.style.display = pronounsVisible ? `` : `none`;
+        if (pronounsVisible) blockVisibleCounts[`2`] += 1;
+      }
+
+      // Show/hide block sections
+      [`1`, `2`, `3`].forEach(function (b) {
+        const sec = document.getElementById(`block-${b}`);
+        const badge = document.getElementById(`block-${b}-count`);
+        const count = blockVisibleCounts[b];
+        if (badge) badge.textContent = `${count} ${count === 1 ? `tarjeta` : `tarjetas`}`;
+        if (sec) {
+          const shouldShow = (blockFilter === `all` || blockFilter === b) && count > 0;
+          if (shouldShow) sec.classList.remove(`is-hidden`);
+          else sec.classList.add(`is-hidden`);
+        }
+      });
+
+      const totalVisible = blockVisibleCounts[`1`] + blockVisibleCounts[`2`] + blockVisibleCounts[`3`];
+      const emptyEl = document.getElementById(`empty-search-state`);
+      if (emptyEl) {
+        if (totalVisible === 0) emptyEl.classList.add(`is-visible`);
+        else emptyEl.classList.remove(`is-visible`);
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`armed`);
+        btn.textContent = `¿Confirmar reinicio?`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`armed`);
+            btn.textContent = `Reiniciar avance`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`armed`);
+      btn.textContent = `Reiniciar avance`;
+
+      appState.masteredIds = [];
+      appState.quizCorrect = 0;
+      appState.quizStreak = 0;
+
+      document.querySelectorAll(`.mastery-btn`).forEach(function (mBtn) {
+        mBtn.setAttribute(`aria-pressed`, `false`);
+        mBtn.innerHTML = `<span aria-hidden="true">✓</span> Dominar`;
+      });
+      document.querySelectorAll(`.vocab-card.is-mastered`).forEach(function (c) {
+        c.classList.remove(`is-mastered`);
+      });
+
+      updateProgressDisplay();
+      updateQuizScoreUi();
+      persistState();
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE LISTENING QUIZ
+    // =========================================================================
+    const quizPool = VOCAB_ITEMS.filter(item => item.english.length <= 24);
+    let currentQuizTarget = null;
+    let currentQuizOptions = [];
+    let quizAnswered = false;
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function buildQuizQuestion() {
+      quizAnswered = false;
+      const shuffled = shuffleArray(quizPool);
+      currentQuizTarget = shuffled[0];
+      currentQuizOptions = shuffleArray(shuffled.slice(0, 4));
+
+      const optionsEl = document.getElementById(`quiz-options`);
+      const feedbackEl = document.getElementById(`quiz-feedback`);
+      const feedbackTextEl = document.getElementById(`quiz-feedback-text`);
+      const nextBtn = document.getElementById(`next-quiz-btn`);
+
+      if (feedbackEl) feedbackEl.className = `quiz-feedback`;
+      if (feedbackTextEl) feedbackTextEl.textContent = `Escucha la palabra en inglés y elige la tarjeta correcta.`;
+      if (nextBtn) nextBtn.style.display = `none`;
+
+      if (!optionsEl) return;
+      optionsEl.innerHTML = currentQuizOptions.map(function (opt) {
+        return `
+          <button type="button" class="quiz-option-btn" data-opt-id="${opt.id}" onclick="submitQuizAnswer('${opt.id}')">
+            <span>${opt.english}</span>
+            <span class="quiz-option-sub">${opt.spanish}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function playQuizPrompt(mode) {
+      if (!currentQuizTarget) return;
+      const panel = document.getElementById(`listening-quiz`);
+      speakPhrase(currentQuizTarget.tts, mode, panel, null, `Reto de escucha`, false);
+    }
+
+    function submitQuizAnswer(selectedId) {
+      if (quizAnswered || !currentQuizTarget) return;
+      quizAnswered = true;
+
+      const isCorrect = selectedId === currentQuizTarget.id;
+      if (isCorrect) {
+        appState.quizCorrect += 1;
+        appState.quizStreak += 1;
+      } else {
+        appState.quizStreak = 0;
+      }
+
+      const optionBtns = document.querySelectorAll(`.quiz-option-btn`);
+      optionBtns.forEach(function (btn) {
+        btn.disabled = true;
+        if (btn.dataset.optId === currentQuizTarget.id) {
+          btn.classList.add(`is-correct`);
+        } else if (btn.dataset.optId === selectedId && !isCorrect) {
+          btn.classList.add(`is-wrong`);
+        }
+      });
+
+      const feedbackEl = document.getElementById(`quiz-feedback`);
+      const feedbackTextEl = document.getElementById(`quiz-feedback-text`);
+      const nextBtn = document.getElementById(`next-quiz-btn`);
+
+      if (feedbackEl) {
+        feedbackEl.className = `quiz-feedback ${isCorrect ? `positive` : `negative`}`;
+      }
+      if (feedbackTextEl) {
+        feedbackTextEl.textContent = isCorrect
+          ? `¡Excelente! Era "${currentQuizTarget.english}" (${currentQuizTarget.phonetic}).`
+          : `Casi: la palabra correcta era "${currentQuizTarget.english}" (${currentQuizTarget.phonetic}).`;
+      }
+      if (nextBtn) nextBtn.style.display = `inline-flex`;
+
+      updateQuizScoreUi();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      buildQuizQuestion();
+    }
+
+    function updateQuizScoreUi() {
+      const scoreEl = document.getElementById(`quiz-score-pill`);
+      if (scoreEl) {
+        scoreEl.textContent = `Aciertos: ${appState.quizCorrect} · Racha: ${appState.quizStreak}`;
+      }
+    }
+
+    // =========================================================================
+    // 7. STATE PERSISTENCE (notebookAppApi) & INITIALIZATION
+    // =========================================================================
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            masteredIds: appState.masteredIds,
+            activeFilter: appState.activeFilter,
+            quizCorrect: appState.quizCorrect,
+            quizStreak: appState.quizStreak
+          });
+        } catch (err) {
+          // Graceful fallback if host rejects transient call
+        }
+      }
+    }
+
+    async function initApp() {
+      renderPronounsCard();
+      renderVocabCards();
+      buildQuizQuestion();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (Array.isArray(saved.masteredIds)) {
+              appState.masteredIds = saved.masteredIds;
+            }
+            if (typeof saved.activeFilter === `string`) {
+              appState.activeFilter = saved.activeFilter;
+            }
+            if (typeof saved.quizCorrect === `number`) {
+              appState.quizCorrect = saved.quizCorrect;
+            }
+            if (typeof saved.quizStreak === `number`) {
+              appState.quizStreak = saved.quizStreak;
+            }
+          }
+        } catch (err) {
+          // Start clean on error
+        }
+      }
+
+      // Sync UI with loaded state
+      appState.masteredIds.forEach(function (id) {
+        const btn = document.getElementById(`mastery-btn-${id}`);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, `true`);
+          btn.innerHTML = `<span aria-hidden="true">✓</span> Dominada`;
+        }
+        const card = document.getElementById(`card-${id}`);
+        if (card) card.classList.add(`is-mastered`);
+      });
+
+      const pills = document.querySelectorAll(`.pill-btn[data-filter]`);
+      pills.forEach(function (pill) {
+        if (pill.dataset.filter === appState.activeFilter) pill.classList.add(`active`);
+        else pill.classList.remove(`active`);
+      });
+
+      applyFilters();
+      updateProgressDisplay();
+      updateQuizScoreUi();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
